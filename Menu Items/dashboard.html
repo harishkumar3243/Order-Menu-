@@ -11,7 +11,7 @@
     <script src="navigation.js" defer></script>
     <script src="dashboard.js" defer></script>
   </head>
-  <body>
+  <body class="dashboard-page">
     <header class="site-header">
       <a class="brand" href="/">Order Menu</a>
       <div class="header-utilities">
@@ -38,19 +38,66 @@
     </header>
 
     <main class="page-section dashboard-main">
-      <section id="dashboard-panel">
+      <section id="dashboard-panel" class="dashboard-panel">
         <div class="dashboard-toolbar">
-          <div>
-            <p class="eyebrow">Restaurant team</p>
+          <div class="dashboard-heading">
+            <p class="eyebrow"><span class="online-indicator"></span> Restaurant operations</p>
             <h1>Order management</h1>
+            <p class="dashboard-subtitle">A clear view of every pickup order, from new to ready.</p>
           </div>
           <div class="toolbar-actions">
-            <button id="refresh-orders" class="outline-button" type="button">Refresh</button>
+            <p id="dashboard-message" class="dashboard-message" role="status" aria-live="polite"></p>
+            <button id="refresh-orders" class="outline-button refresh-button" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20 7v5h-5M4 17v-5h5" />
+                <path d="M5.6 9a7 7 0 0 1 11.6-2L20 12M4 12l2.8 5a7 7 0 0 0 11.6-2" />
+              </svg>
+              <span>Refresh orders</span>
+            </button>
           </div>
         </div>
-        <p id="dashboard-message" class="notice" role="status" aria-live="polite"></p>
-        <div id="order-filters" class="dashboard-filters" aria-label="Filter orders"></div>
-        <div id="order-list" class="order-list" aria-live="polite"></div>
+        <div class="dashboard-stats" aria-label="Order summary">
+          <article class="stat-card stat-new">
+            <span class="stat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M7 3h10v4h4v14H3V7h4z" /><path d="M7 3v4h10V3M8 12h8M8 16h5" /></svg>
+            </span>
+            <div class="stat-copy">
+              <span>New orders</span>
+              <strong id="new-orders-count">0</strong>
+              <small>Waiting for acceptance</small>
+            </div>
+          </article>
+          <article class="stat-card stat-progress">
+            <span class="stat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+            </span>
+            <div class="stat-copy">
+              <span>In progress</span>
+              <strong id="progress-orders-count">0</strong>
+              <small>Being prepared or ready</small>
+            </div>
+          </article>
+          <article class="stat-card stat-completed">
+            <span class="stat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" /><circle cx="12" cy="12" r="9" /></svg>
+            </span>
+            <div class="stat-copy">
+              <span>Completed</span>
+              <strong id="completed-orders-count">0</strong>
+              <small>Finished orders</small>
+            </div>
+          </article>
+        </div>
+        <section class="orders-section" aria-labelledby="orders-heading">
+          <div class="orders-toolbar">
+            <div>
+              <h2 id="orders-heading">Order queue</h2>
+              <p>Review details and move each order through service.</p>
+            </div>
+            <div id="order-filters" class="dashboard-filters" aria-label="Filter orders"></div>
+          </div>
+          <div id="order-list" class="order-list" aria-live="polite"></div>
+        </section>
       </section>
     </main>
     <footer class="site-footer">

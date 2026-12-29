@@ -1,0 +1,25 @@
+{
+  "name": "order-menu",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Single-restaurant ordering with tenant-scoped order data",
+  "scripts": {
+    "dev": "node --watch server/index.js",
+    "start": "node server/index.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.2.0",
+    "dotenv": "^16.5.0",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.0.1",
+    "helmet": "^8.1.0",
+    "stripe": "^18.3.0"
+  },
+  "devDependencies": {
+    "supertest": "^7.1.1"
+  }
+}

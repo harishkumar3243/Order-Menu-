@@ -3,86 +3,120 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Menu</title>
-    <!-- font-awesome -->
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css"
-    />
-    <!-- styles -->
+    <meta name="description" content="Browse the menu and place an order." />
+    <title>Order Menu</title>
+    <script src="theme.js"></script>
     <link rel="stylesheet" href="styles.css" />
+    <script src="menu-data.js" defer></script>
+    <script src="orders-store.js" defer></script>
+    <script src="navigation.js" defer></script>
+    <script src="app.js" defer></script>
   </head>
   <body>
-    <section class="menu">
-      <!-- title -->
-      <div class="title">
-        <h2>menu items</h2>
-        <div class="underline"></div>
-      </div>
-      <!-- filter buttons -->
-      <div class="btn-container">
-        <!-- <button type="button" class="filter-btn" data-id="all">all</button>
-        <button type="button" class="filter-btn" data-id="breakfast">
-          breakfast
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Order Menu home">Order Menu</a>
+      <div class="header-utilities">
+        <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
         </button>
-        <button type="button" class="filter-btn" data-id="lunch">lunch</button>
-        <button type="button" class="filter-btn" data-id="shakes">
-          shakes
-        </button> -->
+        <a id="cart-link" class="cart-link" href="#your-order" aria-label="Your order, 0 items" title="Your order, 0 items">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L21 8H6" />
+            <circle cx="10" cy="20" r="1" />
+            <circle cx="18" cy="20" r="1" />
+          </svg>
+          <span id="cart-count" class="cart-count" aria-hidden="true">0</span>
+        </a>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode" aria-pressed="false">
+          <svg data-theme-icon="moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z" />
+          </svg>
+          <svg data-theme-icon="sun" viewBox="0 0 24 24" aria-hidden="true" hidden>
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+          </svg>
+        </button>
+        <span id="theme-status" class="theme-status" role="status" aria-live="polite"></span>
       </div>
-      <!-- menu items -->
-      <div class="section-center">
-        <!-- single item -->
-        <article class="menu-item">
-          <img src="./menu-item.jpeg" alt="menu item" class="photo" />
-          <div class="item-info">
-            <header>
-              <h4>buttermilk pancakes</h4>
-              <h4 class="price">$15</h4>
-            </header>
-            <p class="item-text">
-              Lorem ipsum dolor sit amet consectetur adipisicing elit.
-              Repudiandae, sint quam. Et reprehenderit fugiat nesciunt inventore
-              laboriosam excepturi! Quo, officia.
-            </p>
+      <nav id="primary-navigation" class="site-nav" aria-label="Main navigation">
+        <a href="#menu">Menu</a>
+        <a href="/dashboard.html">Restaurant dashboard</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="menu page-section" id="menu">
+        <div class="title">
+          <p class="eyebrow">Fresh from our kitchen</p>
+          <h1 id="restaurant-name">Our menu</h1>
+          <div class="underline"></div>
+          <p class="intro">Choose your favorites and check out securely.</p>
+        </div>
+        <div class="btn-container" id="category-filters" aria-label="Filter menu by category"></div>
+        <p id="menu-message" class="notice" role="status" aria-live="polite"></p>
+        <div class="section-center" id="menu-items" aria-live="polite"></div>
+      </section>
+
+      <section class="order-section page-section" id="your-order">
+        <div id="order-heading" class="section-heading">
+          <p class="eyebrow">Ready when you are</p>
+          <h2>Your order</h2>
+        </div>
+        <div id="order-layout" class="order-layout">
+          <div class="cart-panel">
+            <div id="cart-items" class="cart-items"></div>
+            <p id="empty-cart" class="empty-cart">Your cart is empty. Add something delicious from the menu.</p>
+            <div class="cart-total">
+              <span>Subtotal</span>
+              <strong id="cart-total">—</strong>
+            </div>
+            <p class="fine-print">Taxes and any applicable fees are shown by the payment provider.</p>
           </div>
-        </article>
-        <!-- end of single item -->
-        <!-- single item -->
-        <article class="menu-item">
-          <img src="./menu-item.jpeg" alt="menu item" class="photo" />
-          <div class="item-info">
-            <header>
-              <h4>buttermilk pancakes</h4>
-              <h4 class="price">$15</h4>
-            </header>
-            <p class="item-text">
-              Lorem ipsum dolor sit amet consectetur adipisicing elit.
-              Repudiandae, sint quam. Et reprehenderit fugiat nesciunt inventore
-              laboriosam excepturi! Quo, officia.
-            </p>
+          <form id="checkout-form" class="checkout-form">
+            <h3>Pickup details</h3>
+            <label for="customer-name">Name</label>
+            <input id="customer-name" name="customerName" autocomplete="name" required minlength="2" maxlength="80" />
+            <label for="customer-phone">Phone</label>
+            <input id="customer-phone" name="customerPhone" type="tel" inputmode="numeric" autocomplete="tel" pattern="[0-9]{5,15}" required minlength="5" maxlength="15" title="Enter 5 to 15 digits." />
+            <label for="order-notes">Notes <span class="optional">(optional)</span></label>
+            <textarea id="order-notes" name="notes" rows="3" maxlength="500" placeholder="Allergies or pickup notes"></textarea>
+            <p id="checkout-message" class="notice" role="alert" aria-live="assertive"></p>
+            <button id="checkout-button" class="primary-button" type="submit" disabled>Continue to secure payment</button>
+            <p id="checkout-fine-print" class="fine-print">Payment is handled securely by Stripe. Your order reaches the restaurant after payment confirmation.</p>
+          </form>
+        </div>
+        <section id="order-ticket" class="order-ticket" aria-labelledby="ticket-heading" hidden>
+          <div class="ticket-topline">
+            <div>
+              <p class="eyebrow">Order summary</p>
+              <h3 id="ticket-heading">Pickup ticket</h3>
+            </div>
+            <span class="demo-badge">Pay at pickup</span>
           </div>
-        </article>
-        <!-- end of single item -->
-        <!-- single item -->
-        <article class="menu-item">
-          <img src="./menu-item.jpeg" alt="menu item" class="photo" />
-          <div class="item-info">
-            <header>
-              <h4>buttermilk pancakes</h4>
-              <h4 class="price">$15</h4>
-            </header>
-            <p class="item-text">
-              Lorem ipsum dolor sit amet consectetur adipisicing elit.
-              Repudiandae, sint quam. Et reprehenderit fugiat nesciunt inventore
-              laboriosam excepturi! Quo, officia.
-            </p>
+          <div class="ticket-meta">
+            <p><span>Ticket</span><strong id="ticket-number"></strong></p>
+            <p><span>Created</span><strong id="ticket-created"></strong></p>
+            <p><span>Name</span><strong id="ticket-customer"></strong></p>
+            <p><span>Phone</span><strong id="ticket-phone"></strong></p>
+            <p><span>Payment method</span><strong>Pay at pickup</strong></p>
           </div>
-        </article>
-        <!-- end of single item -->
-      </div>
-    </section>
-    <!-- javascript -->
-    <script src="app.js"></script>
+          <ul id="ticket-lines" class="ticket-lines"></ul>
+          <p id="ticket-notes" class="ticket-notes"></p>
+          <div class="ticket-total">
+            <span>Subtotal</span>
+            <strong id="ticket-total"></strong>
+          </div>
+          <div class="ticket-actions">
+            <button id="print-ticket" class="outline-button" type="button">Print ticket</button>
+            <button id="new-order" class="primary-button" type="button">Start a new order</button>
+          </div>
+        </section>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <p>Questions about an order? Contact the restaurant directly.</p>
+    </footer>
   </body>
 </html>
